@@ -4,9 +4,41 @@ MCP server for FTP/FTPS/SFTP operations — full FileZilla feature set for AI ag
 
 ## Installation
 
+### OpenCode
+
+Add to your `opencode.json` config:
+
+```json
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "ftp-mcp": {
+      "type": "local",
+      "command": ["npx", "-y", "github:kemalabuteliyte/ftp-mcp"],
+      "enabled": true
+    }
+  }
+}
+```
+
 ### Claude Code / Claude Desktop
 
 Add to your MCP config (`~/.claude/settings.json` or Claude Desktop config):
+
+```json
+{
+  "mcpServers": {
+    "ftp-mcp": {
+      "command": "npx",
+      "args": ["-y", "github:kemalabuteliyte/ftp-mcp"]
+    }
+  }
+}
+```
+
+### Cursor / Windsurf
+
+Add to your MCP settings:
 
 ```json
 {
@@ -25,17 +57,7 @@ Add to your MCP config (`~/.claude/settings.json` or Claude Desktop config):
 npm install -g github:kemalabuteliyte/ftp-mcp
 ```
 
-Then use in config:
-
-```json
-{
-  "mcpServers": {
-    "ftp-mcp": {
-      "command": "ftp-mcp"
-    }
-  }
-}
-```
+Then use `ftp-mcp` as the command in any MCP client config.
 
 ## Features
 
