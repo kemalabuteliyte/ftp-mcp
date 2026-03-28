@@ -1,0 +1,6 @@
+{
+  "ftp-mcp": {
+    "type": "local",
+    "command": ["npx", "-y", "github:kemalabuteliyte/ftp-mcp"]
+  }
+}
