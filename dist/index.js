@@ -1880,6 +1880,14 @@ function createServer() {
 }
 
 // src/index.ts
+var origWrite = process.stdout.write.bind(process.stdout);
+process.stdout.write = (chunk, ...args) => {
+  const str = typeof chunk === "string" ? chunk : chunk.toString();
+  if (str.trimStart().startsWith("{") || str.trimStart().startsWith("[")) {
+    return origWrite(chunk, ...args);
+  }
+  return process.stderr.write(chunk, ...args);
+};
 async function main() {
   const { server, manager } = createServer();
   const transport = new StdioServerTransport();
